@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "1058845533363",
+    "project_id": "despesas-inteligentes",
+    "storage_bucket": "despesas-inteligentes.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1058845533363:android:e98ded47728373626d7cc6",
+        "android_client_info": {
+          "package_name": "com.despesasinteligentes.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1058845533363-qe496fe5ea77bv0d0rfnio0cip71dkun.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAfvBLgtrcxCyZx-W9iz2QZq0wlHFEDtzM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1058845533363-qe496fe5ea77bv0d0rfnio0cip71dkun.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1058845533363-5cmdv340fr5rr1qf70n6drmtaven69nu.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.despesasinteligentes.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,193 @@
+enum ProductCategory {
+  frutas
+  verduras
+  laticínios
+  carnes
+  congelados
+  seco
+  bebidas
+  outro
+}
+
+enum StorageLocation {
+  geladeira
+  freezer
+  despensa
+}
+
+enum ExpiryStatus {
+  válido
+  proximo
+  vencido
+}
+
+enum SubscriptionReason {
+  acabou
+  vencido
+  vencendo
+  manual
+}
+
+type User {
+  id: ID!
+  email: String!
+  name: String!
+  avatar: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  category: ProductCategory!
+  quantity: Int!
+  unit: String!
+  location: StorageLocation!
+  expiryDate: String!
+  price: Float
+  barcode: String
+  imageUrl: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type StockItem {
+  id: ID!
+  name: String!
+  category: ProductCategory!
+  unit: String!
+  total: Int!
+  location: StorageLocation!
+}
+
+type StockSummary {
+  distinct: Int!
+  units: Int!
+}
+
+type ShoppingItem {
+  id: ID!
+  name: String!
+  category: ProductCategory!
+  reason: SubscriptionReason!
+  bought: Boolean!
+  quantity: Int!
+  unit: String!
+  createdAt: DateTime!
+}
+
+type Notification {
+  id: ID!
+  type: String!
+  message: String!
+  read: Boolean!
+  createdAt: DateTime!
+}
+
+type NotaFiscal {
+  id: ID!
+  store: String!
+  date: DateTime!
+  total: Float!
+  items: [ImportedItem!]!
+  imageUrl: String
+  createdAt: DateTime!
+}
+
+type ImportedItem {
+  name: String!
+  quantity: Int!
+  unit: String!
+  category: ProductCategory!
+  price: Float
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+type Query {
+  me: User!
+
+  products: [Product!]!
+  product(id: ID!): Product
+
+  stock: [StockItem!]!
+  stockSummary: StockSummary!
+
+  shoppingList: [ShoppingItem!]!
+
+  notifications: [Notification!]!
+  unreadNotifications: [Notification!]!
+}
+
+type Mutation {
+  auth_signup(email: String!, password: String!, name: String!): AuthPayload!
+  auth_login(email: String!, password: String!): AuthPayload!
+  auth_logout: Boolean!
+
+  product_create(input: CreateProductInput!): Product!
+  product_update(id: ID!, input: UpdateProductInput!): Product!
+  product_delete(id: ID!): Boolean!
+
+  product_import(items: [ImportProductInput!]!): [Product!]!
+
+  shopping_add(input: AddShoppingItemInput!): ShoppingItem!
+  shopping_remove(id: ID!): Boolean!
+  shopping_toggle(id: ID!): ShoppingItem!
+  shopping_clear(reason: SubscriptionReason): Boolean!
+
+  notification_markAsRead(id: ID!): Notification!
+  notification_delete(id: ID!): Boolean!
+}
+
+type Subscription {
+  product_created: Product!
+  product_updated(id: ID!): Product!
+  product_deleted: ID!
+
+  shopping_changed: ShoppingItem!
+  notification_received: Notification!
+}
+
+input CreateProductInput {
+  name: String!
+  category: ProductCategory!
+  quantity: Int!
+  unit: String!
+  location: StorageLocation!
+  expiryDate: String!
+  price: Float
+  barcode: String
+  imageUrl: String
+}
+
+input UpdateProductInput {
+  name: String
+  category: ProductCategory
+  quantity: Int
+  unit: String
+  location: StorageLocation
+  expiryDate: String
+  price: Float
+}
+
+input ImportProductInput {
+  name: String!
+  quantity: Int!
+  unit: String!
+  category: ProductCategory!
+  price: Float
+}
+
+input AddShoppingItemInput {
+  name: String!
+  category: ProductCategory!
+  reason: SubscriptionReason!
+  quantity: Int
+  unit: String
+}
+
+scalar DateTime

@@ -1,0 +1,7 @@
+export { db, Product, ShoppingItem, Notification } from './index'
+export { ProductDAO, ShoppingDAO, NotificationDAO } from './dao'
+export { useLocalProducts, useProductsByLocation, useProductsByCategory } from './hooks/useLocalProducts'
+export { useLocalShopping } from './hooks/useLocalShopping'
+export { useLocalNotifications } from './hooks/useLocalNotifications'
+export { seedDatabase } from './seed'
+export { schema } from './schema'

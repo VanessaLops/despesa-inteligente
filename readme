@@ -1,0 +1,24 @@
+Resumo do que incluí:
+📋 7 Fases Estruturadas
+MVP Completo (✅ já feito)
+Backend & Persistência (próxima: API, DB, autenticação)
+IA & Automação (seu destaque):
+OCR real de nota fiscal (expo-camera + Google Vision)
+Sugestões inteligentes (quando vai faltar de cada item)
+Análise de despesa (tendências, economia)
+Notificações preditivas
+Classificação automática de produtos
+UI/UX Polimento (dark mode, animações, acessibilidade)
+Funcionalidades Sociais (família compartilhada, opcionalmente)
+Segurança & LGPD (2FA, criptografia, compliance)
+Performance & Escalabilidade (índices, CDN, cache)
+🤖 IA em Destaque (Fase 3)
+Reconhecimento de Recibos: parse automático de nota fiscal (extrair loja, itens, preços)
+Padrões de Compra: prever quando cada alimento vai faltar
+Alertas Preditivos: "Você compra leite 1x semana, vai faltar em 3 dias"
+Deduplicação: reconhecer que "Leite Integral" = "Leite Integral Desnatado"
+⏱️ Timeline
+MVP Frontend: ✅ Agora
+Backend: 2-4 semanas
+IA: 4-8 semanas (depois de ter DB real)
+Quer que eu detalhe alguma fase, ou começamos com o backend?
